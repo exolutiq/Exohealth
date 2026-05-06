@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Park Doyoung | Digital AI Healthcare & ISO Master</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Pretendard', sans-serif; background-color: #020617; color: #f1f5f9; scroll-behavior: smooth; overflow-x: hidden; }
+        .glass-panel { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .accent-gradient { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); }
+        .text-gradient { background: linear-gradient(to right, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* High-quality background overlays */
+        .hero-bg { background: linear-gradient(rgba(2, 6, 23, 0.7), rgba(2, 6, 23, 0.9)), url('https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=2000'); background-size: cover; background-position: center; }
+        .expertise-bg { background: linear-gradient(rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0.95)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2000'); background-size: cover; background-attachment: fixed; }
+
+        .hover-card { transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
+        .hover-card:hover { transform: translateY(-12px) scale(1.02); border-color: #3b82f6; box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.3); }
+
+        .scroll-hide::-webkit-scrollbar { width: 5px; }
+        .scroll-hide::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+
+        #details-modal { display: none; }
+        .modal-active { overflow: hidden; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-slide-up { animation: slideUp 0.8s ease-out forwards; }
+    </style>
+</head>
+<body class="selection:bg-blue-500/30">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-[60] glass-panel border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl accent-gradient flex items-center justify-center text-white font-black shadow-lg">PD</div>
+                <div class="leading-none">
+                    <div class="font-black tracking-tighter text-lg uppercase">DOYOUNG <span class="text-blue-400">PARK</span></div>
+                    <div class="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-1">AI Healthcare Expert</div>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center gap-10 text-[11px] font-black tracking-widest text-slate-400 uppercase">
+                <a href="#hero" class="hover:text-blue-400 transition-all">Home</a>
+                <a href="#credentials" class="hover:text-blue-400 transition-all">Expertise</a>
+                <a href="#career" class="hover:text-blue-400 transition-all">Trajectory</a>
+                <a href="#portfolio" class="hover:text-blue-400 transition-all">Archives</a>
+                <div class="flex gap-4 ml-4 border-l border-white/10 pl-8">
+                    <button onclick="setLang('ko')" id="ko-btn" class="text-blue-400 hover:text-white">KO</button>
+                    <button onclick="setLang('en')" id="en-btn" class="hover:text-white">EN</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-20 hero-bg">
+        <div class="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center w-full">
+            <div class="animate-slide-up">
+                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    <span class="text-blue-400 font-bold text-xs tracking-widest uppercase" data-i18n="hero-tag">25+ Years of Innovation Journey</span>
+                </div>
+                <h1 class="text-6xl lg:text-8xl font-black mb-8 leading-[0.85] tracking-tighter uppercase">
+                    <span class="text-5xl lg:text-7xl" data-i18n="hero-t1">Digital Health</span><br/>
+                    <span class="text-gradient text-3xl lg:text-4xl" data-i18n="hero-t2">Pioneer</span>
+                </h1>
+                <p class="text-slate-300 text-lg lg:text-xl max-w-xl font-medium mb-12 leading-relaxed opacity-90" data-i18n="hero-desc">
+                    동서의료공학 박사로서 25년간 의료기기 설계, ISO 품질 인증, AI 디지털 전환의 현장을 이끌어왔습니다. (주)지엠에이메디칼과 뉴로닉의 대표로서 산업의 표준을 정립합니다.
+                </p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="#portfolio" class="px-10 py-5 rounded-2xl accent-gradient text-white font-black text-sm tracking-widest uppercase hover:shadow-blue-500/40 hover:shadow-2xl transition-all" data-i18n="hero-btn-1">Full Archive</a>
+                    <div class="flex items-center gap-4 px-8 py-5 rounded-2xl glass-panel border border-white/10">
+                        <i class="fa-solid fa-envelope text-blue-400"></i>
+                        <span class="text-sm font-bold">xgenicai@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative group animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="absolute -inset-10 bg-blue-500/10 blur-[100px] rounded-full opacity-50"></div>
+                <div class="relative aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 shadow-3xl">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1000" alt="박도영 전문가" class="w-full h-full object-cover grayscale brightness-90 transition-all duration-1000 group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-10 left-10 right-10">
+                        <div class="text-xs font-black text-blue-400 uppercase tracking-[0.4em] mb-3">Professional</div>
+                        <h2 class="text-4xl font-black mb-1" data-i18n="hero-name">박도영</h2>
+                        <p class="text-slate-400 font-bold uppercase tracking-widest text-sm" data-i18n="hero-pos">CEO & Lead Consultant</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section id="credentials" class="py-32 px-6 expertise-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-12 gap-16 items-start">
+                <div class="lg:col-span-4 sticky top-32">
+                    <h2 class="text-5xl font-black uppercase tracking-tighter mb-8 leading-none" data-i18n="title-summary">Why<br/>Expert Park?</h2>
+                    <div class="space-y-6">
+                        <div class="p-8 rounded-[2.5rem] glass-panel border-l-4 border-blue-500">
+                            <h4 class="font-black text-xs text-blue-400 uppercase tracking-widest mb-3">Education Mastery</h4>
+                            <p class="text-sm font-bold leading-relaxed text-slate-300" data-i18n="edu-summary">동서의료공학 박사 학위를 기반으로 한 학문적 깊이와 25년 현장 실무의 결합</p>
+                        </div>
+                        <div class="p-8 rounded-[2.5rem] glass-panel border-l-4 border-purple-500">
+                            <h4 class="font-black text-xs text-purple-400 uppercase tracking-widest mb-3">ISO Authority</h4>
+                            <p class="text-sm font-bold leading-relaxed text-slate-300" data-i18n="iso-summary">ISO 13485, 27001 등 의료 및 정보보안 국제 심사원 자격 보유</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 space-y-8">
+                    <!-- Academic Grid -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="glass-panel p-10 rounded-[3rem] hover-card">
+                            <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500 mb-8"><i class="fa-solid fa-graduation-cap text-2xl"></i></div>
+                            <h3 class="text-2xl font-black mb-8" data-i18n="title-e">Education</h3>
+                            <div class="space-y-6">
+                                <div class="relative pl-6 before:absolute before:left-0 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-blue-500">
+                                    <p class="text-[10px] font-black text-blue-400 uppercase mb-1">Doctor of Engineering</p>
+                                    <p class="text-sm font-bold" data-i18n="e-1">동서의료공학 박사, 상지대학교 대학원</p>
+                                </div>
+                                <div class="relative pl-6 before:absolute before:left-0 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-slate-700">
+                                    <p class="text-[10px] font-black text-slate-500 uppercase mb-1">Master / Bachelor</p>
+                                    <p class="text-sm font-bold" data-i18n="e-2">전자공학 석사/학사, 상지대학교</p>
+                                </div>
+                                <div class="relative pl-6 before:absolute before:left-0 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-slate-800">
+                                    <p class="text-[10px] font-black text-slate-600 uppercase mb-1">Technical High School</p>
+                                    <p class="text-sm font-bold" data-i18n="e-4">원주공업고등학교 전자과 졸업</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-10 rounded-[3rem] hover-card">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-500 mb-8"><i class="fa-solid fa-award text-2xl"></i></div>
+                            <h3 class="text-2xl font-black mb-8" data-i18n="title-q">Certifications</h3>
+                            <div class="space-y-4 max-h-[250px] overflow-y-auto scroll-hide pr-2">
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-xs font-bold">ISO 27001 심사원 (정보보안)</span>
+                                    <span class="text-[10px] font-black text-blue-500">2021</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-xs font-bold">ISO 13485 심사원 (의료기기)</span>
+                                    <span class="text-[10px] font-black text-blue-500">2018</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-xs font-bold">무선통신산업기사</span>
+                                    <span class="text-[10px] font-black text-blue-500">1999</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-xs font-bold">정보통신산업기사</span>
+                                    <span class="text-[10px] font-black text-blue-500">2000</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-xs font-bold">중등학교 정교사 2급(기술)</span>
+                                    <span class="text-[10px] font-black text-blue-500">2001</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3">
+                                    <span class="text-xs font-bold">ISO 9001/14001 심사원</span>
+                                    <span class="text-[10px] font-black text-blue-500">2018</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Trajectory -->
+    <section id="career" class="py-32 px-6 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="text-5xl font-black uppercase tracking-tighter" data-i18n="title-c">Trajectory</h2>
+                <p class="text-slate-500 mt-6 max-w-2xl mx-auto font-medium" data-i18n="c-desc">디지털 헬스케어의 태동부터 현재까지, 기술 중심의 경력을 구축해왔습니다.</p>
+            </div>
+
+            <div class="relative space-y-16 before:absolute before:left-0 lg:before:left-1/2 before:w-px before:h-full before:bg-white/10 before:-translate-x-1/2">
+                <!-- Current -->
+                <div class="relative flex flex-col lg:flex-row items-center gap-12 lg:gap-0">
+                    <div class="lg:w-1/2 lg:pr-24 text-right hidden lg:block">
+                        <div class="text-5xl font-black text-blue-500 opacity-20">2016-NOW</div>
+                    </div>
+                    <div class="absolute left-0 lg:left-1/2 w-5 h-5 rounded-full accent-gradient -translate-x-1/2 z-20 shadow-blue-500 shadow-lg"></div>
+                    <div class="lg:w-1/2 lg:pl-24 w-full">
+                        <div class="glass-panel p-10 rounded-[3rem] hover-card">
+                            <h3 class="text-3xl font-black mb-2 tracking-tight">Neuronic / GMA Medical., Co.Ltd.</h3>
+                            <p class="text-blue-400 font-black mb-6 text-sm uppercase tracking-widest" data-i18n="c-1-p">CEO & Lead Consultant</p>
+                            <p class="text-sm text-slate-400 leading-relaxed font-medium" data-i18n="c-1-desc">
+                                의료기기 통합 컨설팅 및 AI 헬스케어 솔루션 개발 총괄. GMP 시스템 구축 및 해외 인허가 전문 전략 수립.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academia -->
+                <div class="relative flex flex-col lg:flex-row items-center gap-12 lg:gap-0">
+                    <div class="lg:w-1/2 lg:pl-24 w-full lg:order-2">
+                        <div class="text-5xl font-black text-purple-500 opacity-20">RESEARCH</div>
+                    </div>
+                    <div class="absolute left-0 lg:left-1/2 w-5 h-5 rounded-full bg-slate-700 -translate-x-1/2 z-20"></div>
+                    <div class="lg:w-1/2 lg:pr-24 w-full lg:order-1 text-right">
+                        <div class="glass-panel p-10 rounded-[3rem] hover-card">
+                            <h3 class="text-3xl font-black mb-2 tracking-tight">Sangji University Graduate School</h3>
+                            <p class="text-purple-400 font-black mb-6 text-sm uppercase tracking-widest" data-i18n="c-2-p">PhD in East-West Medical Engineering</p>
+                            <p class="text-sm text-slate-400 leading-relaxed font-medium" data-i18n="c-2-desc">
+                                의료 IOT 및 인공지능 기반 헬스케어 시스템 연구. 다수의 국책 과제 및 산학 프로젝트 주도.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foundation -->
+                <div class="relative flex flex-col lg:flex-row items-center gap-12 lg:gap-0">
+                    <div class="lg:w-1/2 lg:pr-24 text-right hidden lg:block">
+                        <div class="text-5xl font-black text-slate-700 opacity-20">ROOTS</div>
+                    </div>
+                    <div class="absolute left-0 lg:left-1/2 w-5 h-5 rounded-full bg-slate-800 -translate-x-1/2 z-20"></div>
+                    <div class="lg:w-1/2 lg:pl-24 w-full">
+                        <div class="glass-panel p-10 rounded-[3rem] hover-card">
+                            <h3 class="text-3xl font-black mb-2 tracking-tight">Technical Professional</h3>
+                            <p class="text-slate-500 font-black mb-6 text-sm uppercase tracking-widest">Early Foundation</p>
+                            <p class="text-sm text-slate-400 leading-relaxed font-medium" data-i18n="c-3-desc">
+                                무선통신, 정보통신 산업기사 자격 기반의 하드웨어 설계 능력 확보 및 중등 기술 교사 자격 취득을 통한 교육 역량 강화.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Portfolio / Archives -->
+    <section id="portfolio" class="py-32 px-6 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-20 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-5xl font-black uppercase tracking-tighter mb-6" data-i18n="title-sec-con">Digital Archive</h2>
+                    <p class="text-slate-400 font-medium" data-i18n="port-desc">박도영 전문가가 수행한 수백 건의 컨설팅 및 강의 실적 중 주요 데이터를 체계적으로 관리합니다.</p>
+                </div>
+                <div class="text-right">
+                    <div class="text-4xl font-black text-blue-500 leading-none">25+</div>
+                    <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-2">Years of Legacy</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Consulting -->
+                <div onclick="openDetail('con', 'recent')" class="group glass-panel p-12 rounded-[3.5rem] cursor-pointer hover-card border-t-4 border-blue-500">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500 mb-10 group-hover:bg-blue-500 group-hover:text-white transition-all"><i class="fa-solid fa-briefcase text-2xl"></i></div>
+                    <h3 class="text-2xl font-black mb-4" data-i18n="cat-con-1">Consulting Case</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-8" data-i18n="cat-con-1-d">GMP 구축, 해외 인증(말레이시아, FDA), 기술문서 작성 등 실무 실적</p>
+                    <div class="flex items-center gap-3 text-[11px] font-black text-blue-400 uppercase tracking-widest">
+                        <span>View Details</span><i class="fa-solid fa-arrow-right-long group-hover:translate-x-3 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Lectures -->
+                <div onclick="openDetail('lec', 'main')" class="group glass-panel p-12 rounded-[3.5rem] cursor-pointer hover-card border-t-4 border-purple-500">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-500 mb-10 group-hover:bg-purple-500 group-hover:text-white transition-all"><i class="fa-solid fa-chalkboard-user text-2xl"></i></div>
+                    <h3 class="text-2xl font-black mb-4" data-i18n="cat-lec">Key Lectures</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-8" data-i18n="cat-lec-d">연세대, 상지대, 강릉원주대 및 유관 기관 대상 AI 헬스케어 특강</p>
+                    <div class="flex items-center gap-3 text-[11px] font-black text-purple-400 uppercase tracking-widest">
+                        <span>View Details</span><i class="fa-solid fa-arrow-right-long group-hover:translate-x-3 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="glass-panel p-12 rounded-[3.5rem] border-t-4 border-emerald-500 flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 mb-10"><i class="fa-solid fa-microchip text-2xl"></i></div>
+                        <h3 class="text-2xl font-black mb-4" data-i18n="cat-f">Tech R&D</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed" data-i18n="cat-f-d">의료 IOT, 3D 프린팅 준전문가 양성, 메타버스 기반 장비 교육 등 차세대 기술</p>
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-[10px] font-black text-emerald-500 uppercase tracking-widest">Future Ready</span>
+                        <div class="flex -space-x-2">
+                            <div class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700"></div>
+                            <div class="w-6 h-6 rounded-full bg-slate-700 border border-slate-700"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="details-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-950/95 backdrop-blur-xl" onclick="closeModal()"></div>
+        <div class="glass-panel w-full max-w-5xl rounded-[3rem] p-12 md:p-16 relative border border-white/10 animate-slide-up">
+            <button onclick="closeModal()" class="absolute top-10 right-10 text-slate-500 hover:text-white transition-all"><i class="fa-solid fa-times text-2xl"></i></button>
+            <div id="modal-container">
+                <div class="flex items-center gap-4 mb-10">
+                    <div id="modal-accent" class="w-1 h-10 accent-gradient rounded-full"></div>
+                    <h2 id="modal-title" class="text-4xl font-black tracking-tighter"></h2>
+                </div>
+                <div class="modal-content-area scroll-hide space-y-3 max-h-[60vh] overflow-y-auto pr-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <footer class="pt-40 pb-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 mb-24">
+                <div>
+                    <h3 class="text-5xl font-black tracking-tighter mb-8" data-i18n="footer-ready">Ready for the<br/>Next Standard?</h3>
+                    <p class="text-slate-400 text-lg max-w-sm mb-12 font-medium" data-i18n="footer-desc">글로벌 규제 대응부터 AI 디지털 전환까지, 박도영 전문가가 명확한 해법을 제시합니다.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-6 group">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500 group-hover:bg-blue-500 group-hover:text-white transition-all"><i class="fa-solid fa-envelope"></i></div>
+                            <span class="text-xl font-bold tracking-tight">xgenicai@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-6 group">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500 group-hover:bg-purple-500 group-hover:text-white transition-all"><i class="fa-solid fa-phone"></i></div>
+                            <span class="text-xl font-bold tracking-tight">010-6410-4604</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel p-12 rounded-[3.5rem]">
+                    <div class="flex items-center gap-3 mb-8">
+                        <i class="fa-solid fa-location-dot text-blue-500"></i>
+                        <span class="text-xs font-black uppercase tracking-widest text-slate-500">Office Location</span>
+                    </div>
+                    <p class="text-xl font-bold leading-relaxed mb-12" data-i18n="footer-addr">강원특별자치도 원주시 봉화서부로 11, 봉화산푸르지오</p>
+                    <div class="h-px bg-white/5 w-full mb-8"></div>
+                    <div class="flex justify-between items-center text-[10px] font-black uppercase text-slate-600 tracking-widest">
+                        <span>© 2026 PARK DOYOUNG</span>
+                        <span>Expert Digital Healthcare</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'ko';
+
+        const rawData = {
+            con: {
+                recent: {
+                    ko: { title: "컨설팅 및 실무 실적 (Consulting Archive)", items: [
+                        { d: "2025", c: "(주)엠큐어", v: "말레이시아 의료기기 인증 및 인허가 전략 수립 컨설팅" },
+                        { d: "2024", c: "GMA Medical., Co.Ltd.", v: "의료기기 제조소 GMP(품질관리기준) 및 ISO 13485 시스템 전면 구축" },
+                        { d: "2023", c: "(주)메카", v: "의료기기 기술문서 작성 및 IEC 60601 시험인증 기술 자문" },
+                        { d: "2022", c: "디아메디", v: "비대면 협진 플랫폼 의료기기 소프트웨어(SaMD) 인허가 자문" },
+                        { d: "2021", c: "원주 메이커스페이스", v: "시제품 제작 공정 최적화 및 장비 운용 프로세스 정립" },
+                        { d: "2020", c: "상지대학교", v: "3D Printer 준전문가 양성교육 및 기술 지도" },
+                        { d: "2018-2024", c: "다수 중소기업", v: "ISO 9001/14001/13485 품질 경영 시스템 구축 및 심사 수행" }
+                    ]},
+                    en: { title: "Consulting Archive", items: [
+                        { d: "2025", c: "M-Cure", v: "Consulting on Malaysia medical device certification and RA strategy" },
+                        { d: "2024", c: "GMA Medical", v: "Establishment of GMP and ISO 13485 systems for manufacturing site" },
+                        { d: "2023", c: "MECHA", v: "Advisory on technical documentation and IEC 60601 certification" },
+                        { d: "2022", c: "Diamedi", v: "RA advisory for software-as-a-medical-device (SaMD) platform" },
+                        { d: "2021", c: "Wonju Makerspace", v: "Prototyping process optimization and equipment management" }
+                    ]}
+                }
+            },
+            lec: {
+                main: {
+                    ko: { title: "강의 및 특강 실적 (Lecture Archive)", items: [
+                        { d: "2024.11", c: "상지대학교", v: "디지털 헬스케어 미래 포럼: AI 의료기기 트렌드 특강" },
+                        { d: "2024.08", c: "춘천바이오산업진흥원", v: "의료기기 RA 전문가 과정 - GMP 실무 교육" },
+                        { d: "2023.09", c: "연세대학교", v: "의공창업프로젝트 - AI 인공지능 창업 및 로봇 기술 연계" },
+                        { d: "2022.05", c: "강원의료기기산업협회", v: "의료기기 빅데이터 및 디지털 인공지능 의료기기 실무" },
+                        { d: "2022.01", c: "강릉원주대학교", v: "메타버스를 이용한 비대면 Makers Lab 장비교육" },
+                        { d: "2021.11", c: "연세대학교", v: "의료기기 해외인증 - MDR 및 FDA 승인 절차 실무" },
+                        { d: "2021.09", c: "원주여성새로일하기센터", v: "디지털 헬스케어 및 원격 의료 산업 현황 특강" }
+                    ]},
+                    en: { title: "Lecture Archive", items: [
+                        { d: "2024.11", c: "Sangji Univ.", v: "Digital Healthcare Future Forum: AI Trends" },
+                        { d: "2024.08", c: "CBF", v: "Medical Device RA Expert Course - GMP Practice" },
+                        { d: "2023.09", c: "Yonsei Univ.", v: "AI Entrepreneurship and Robotics in Biomedical Project" },
+                        { d: "2022.05", c: "GMDIA", v: "Big Data and AI Medical Device Professional Practice" },
+                        { d: "2021.11", c: "Yonsei Univ.", v: "Global Certification: MDR/FDA Process Intensive" }
+                    ]}
+                }
+            }
+        };
+
+        const i18n = {
+            ko: {
+                'hero-tag': '25년 혁신 여정의 리더', 'hero-t1': '디지털 헬스케어', 'hero-t2': '개척자 박도영',
+                'hero-desc': '박도영 전문가는 동서의료공학 박사로서 25년간 의료기기 설계, ISO 품질 인증, AI 디지털 전환의 현장을 이끌어왔습니다. (주)지엠에이메디칼과 뉴로닉의 대표로서 산업의 표준을 정립합니다.',
+                'hero-btn-1': '전체 아카이브 보기', 'hero-name': '박도영', 'hero-pos': '대표이사 & 수석 컨설턴트',
+                'title-summary': '왜 전문가<br/>박도영인가?',                 'edu-summary': '동서의료공학 박사 학위를 기반으로 한 학문적 깊이와 25년 현장 실무의 결합',
+                'iso-summary': 'ISO 13485, 27001 등 의료 및 정보보안 국제 심사원 자격 보유',
+                'title-e': '학력 사항', 'title-q': '핵심 자격',
+                'e-1': '동서의료공학 박사, 상지대학교 대학원', 'e-2': '전자공학 석사/학사, 상지대학교', 'e-4': '원주공업고등학교 전자과 졸업',
+                'title-c': '혁신의 여정', 'c-desc': '디지털 헬스케어의 태동부터 현재까지, 기술 중심의 경력을 구축해왔습니다.',
+                'c-1-p': '대표이사 / 수석 컨설턴트', 'c-1-desc': '의료기기 통합 컨설팅 및 AI 헬스케어 솔루션 개발 총괄. GMP 시스템 구축 및 해외 인허가 전략 수립.',
+                'c-2-p': '동서의료공학 박사 / 연구원', 'c-2-desc': '의료 IOT 및 인공지능 기반 헬스케어 시스템 연구. 다수의 국책 과제 주도.',
+                'c-3-desc': '무선통신, 정보통신 산업기사 기반의 설계 능력 확보 및 중등 기술 교과 교육 역량 강화.',
+                'title-sec-con': '디지털 아카이브', 'port-desc': '수행한 수백 건의 컨설팅 및 강의 실적 중 주요 데이터를 확인하실 수 있습니다.',
+                'cat-con-1': '컨설팅 케이스', 'cat-con-1-d': 'GMP 구축, 해외 인증(말레이시아, FDA), 기술문서 작성 실적',
+                'cat-lec': '주요 강의 실적', 'cat-lec-d': '연세대, 상지대, 유관 기관 대상 AI 헬스케어 특강',
+                'cat-f': '기술 R&D', 'cat-f-d': '의료 IOT, 3D 프린팅, 메타버스 기반 장비 교육 등 차세대 기술',
+                'footer-ready': '새로운 표준을<br/>준비하십니까?', 'footer-desc': '글로벌 규제 대응부터 AI 디지털 전환까지, 박도영 전문가가 명확한 해법을 제시합니다.',
+                'footer-addr': '강원특별자치도 원주시 봉화서부로 11, 봉화산푸르지오'
+            },
+            en: {
+                'hero-tag': '25+ Years of Leadership', 'hero-t1': 'Digital Health', 'hero-t2': 'Pioneer Park',
+                'hero-desc': 'Dr. Doyoung Park is a pioneer with 25 years of experience in medical device design, ISO certification, and AI digital transformation. CEO of GMA Medical & Neuronic.',
+                'hero-btn-1': 'View Full Archive', 'hero-name': 'Doyoung Park', 'hero-pos': 'CEO & Lead Consultant',
+                'title-summary': 'Why<br/>Expert Park?', 'edu-summary': 'Combination of academic depth (PhD) and 25 years of field experience',
+                'iso-summary': 'International Auditor for ISO 13485, 27001, and Information Security',
+                'title-e': 'Education', 'title-q': 'Certifications',
+                'e-1': 'PhD in East-West Medical Engineering, Sangji Univ. Graduate School', 'e-2': 'MS/BS in Electronic Engineering, Sangji Univ.', 'e-4': 'Wonju Technical HS',
+                'title-c': 'Trajectory', 'c-desc': 'Building a technology-driven career since the inception of Digital Healthcare.',
+                'c-1-p': 'CEO & Lead Consultant', 'c-1-desc': 'Managing integrated medical consulting and AI healthcare solutions. Establishing GMP systems.',
+                'c-2-p': 'Doctorate & Researcher', 'c-2-desc': 'Research on Medical IOT and AI-based healthcare systems. Lead on national projects.',
+                'c-3-desc': 'Establishing technical foundation through Wireless/Info-Comm engineering and teaching certifications.',
+                'title-sec-con': 'Digital Archive', 'port-desc': 'Explore data from hundreds of consulting cases and special lectures.',
+                'cat-con-1': 'Consulting Cases', 'cat-con-1-d': 'GMP setups, Global certifications (Malaysia, FDA), Technical docs',
+                'cat-lec': 'Lecture Archives', 'cat-lec-d': 'AI Healthcare sessions at Yonsei, Sangji, and GWNU Universities',
+                'cat-f': 'Tech R&D', 'cat-f-d': 'Medical IOT, 3D Printing, and Metaverse-based training tech',
+                'footer-ready': 'Ready for the<br/>Next Standard?', 'footer-desc': 'From global compliance to AI transformation, Dr. Park provides clear solutions.',
+                'footer-addr': 'Bonghwaseobu-ro 11, Wonju-si, Gangwon-do, Korea'
+            }
+        };
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+            });
+            document.getElementById('ko-btn').classList.toggle('text-blue-400', lang === 'ko');
+            document.getElementById('en-btn').classList.toggle('text-blue-400', lang === 'en');
+        }
+
+        function openDetail(cat, sub) {
+            const data = rawData[cat][sub][currentLang];
+            document.getElementById('modal-title').innerText = data.title;
+            const area = document.querySelector('.modal-content-area');
+            area.innerHTML = data.items.map(i => `
+                <div class="p-8 rounded-[2rem] bg-white/5 border border-white/5 hover:border-blue-500/30 transition-all flex flex-col md:flex-row gap-8">
+                    <div class="min-w-[120px] text-xs font-black text-blue-500 uppercase tracking-tighter">${i.d}</div>
+                    <div class="flex-1">
+                        <h4 class="font-black text-white text-xl mb-2">${i.c}</h4>
+                        <p class="text-sm text-slate-400 font-medium leading-relaxed">${i.v}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('details-modal').style.display = 'flex';
+            document.body.classList.add('modal-active');
+        }
+
+        function closeModal() {
+            document.getElementById('details-modal').style.display = 'none';
+            document.body.classList.remove('modal-active');
+        }
+
+        window.onload = () => setLang('ko');
+    </script>
+</body>
+</html>
